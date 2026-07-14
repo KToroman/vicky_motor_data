@@ -1,0 +1,27 @@
+[project]
+name = "katarina-transformer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "attrs>=25.4.0",
+    "cattrs>=26.1.0",
+    "keras-hub>=0.19.0",
+    "tensorflow[and-cuda]>=2.20.0 ; sys_platform == 'linux'",
+    "tensorflow ; sys_platform == 'darwin'",
+    "matplotlib>=3.10.8",
+    "setuptools==81.0",
+    "numpy-typing>=1.1.1",
+    "scipy-stubs>=1.17.1.1",
+    "pandas-stubs>=3.0.0.260204",
+    "scikit-learn>=1.8.0",
+    "pandas>=3.0.1",
+    "jinja2>=3.1.6",
+    "visualkeras>=0.2.0",
+    "scipy>=1.17.1",
+    "h5py>=3.16.0",
+    "tokenizers>=0.22.2",
+    "sentencepiece>=0.2.1",
+]

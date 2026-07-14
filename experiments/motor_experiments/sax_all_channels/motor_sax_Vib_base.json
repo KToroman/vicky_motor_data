@@ -1,0 +1,45 @@
+{
+  "experiment_dir": "data_motor/motor_baseline_sax",
+  "name": "Vib_base",
+  "dataset": {
+    "spec_path": "experiments/matlab_mapping_spec.json",
+    "fault_class": "healthy",
+    "channel": "Vib_base_sax",
+    "load_keys": [],
+    "run_ids": [],
+    "normalize": true,
+    "decimation_factor_by_signal": {
+      "Vib_base": 1
+    },
+    "run_duration": 18.0,
+    "startup_trim_samples": 120000,
+    "window_duration_ms": 60.0,
+    "hop_ms": 20.0,
+    "timeslices": 32,
+    "anomaly_threshold_stddev_multiplier": 5.0
+  },
+  "transformer_options": {
+    "max_sequence_length": 64,
+    "num_heads": 10,
+    "num_layers": 7,
+    "vocab_sz": 128,
+    "intermediate_dim": 64,
+    "hidden_dim": 64,
+    "dropout": 0.01
+  },
+  "vqvae_options": {
+    "vocabulary_size": 128,
+    "layer_count": 1,
+    "stride": 200,
+    "dropout_rate": 0.0,
+    "patience": 1,
+    "epochs": 1,
+    "window_mapper": "raw",
+    "mapper_params": {
+      "baseline_fit_from_cache": true,
+      "sax_alphabet_size": 8,
+      "sax_n_segments": 3
+    },
+    "tokenizer": "sax"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "experiment_dir": "data_motor/motor_baseline_sax",
+  "name": "ib_sax",
+  "dataset": {
+    "spec_path": "experiments/matlab_mapping_spec.json",
+    "fault_class": "healthy",
+    "channel": "Ib",
+    "load_keys": [],
+    "run_ids": [],
+    "normalize": true,
+    "decimation_factor_by_signal": {
+      "Ia": 5,
+      "Ib": 5,
+      "Ic": 5
+    },
+    "run_duration": 18.0,
+    "startup_trim_samples": 70000,
+    "window_duration_ms": 70.0,
+    "hop_ms": 15.0,
+    "timeslices": 64
+  },
+  "transformer_options": {
+    "max_sequence_length": 64,
+    "num_heads": 10,
+    "num_layers": 7,
+    "vocab_sz": 128,
+    "intermediate_dim": 64,
+    "hidden_dim": 64,
+    "dropout": 0.01
+  },
+  "vqvae_options": {
+    "vocabulary_size": 128,
+    "layer_count": 1,
+    "stride": 200,
+    "dropout_rate": 0.0,
+    "patience": 1,
+    "epochs": 1,
+    "window_mapper": "raw",
+    "mapper_params": {
+      "baseline_fit_from_cache": true,
+      "sax_alphabet_size": 8,
+      "sax_n_segments": 3,
+      "normalize": true
+
+    },
+    "tokenizer": "sax"
+  }
+}

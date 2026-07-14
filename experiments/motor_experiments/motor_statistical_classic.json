@@ -1,0 +1,45 @@
+{
+  "experiment_dir": "data_motor",
+  "name": "va_statistical_classic",
+  "dataset": {
+    "spec_path": "experiments/matlab_mapping_spec.json",
+    "fault_class": "healthy",
+    "channel": "Va",
+    "load_keys": [],
+    "run_ids": [],
+    "normalize": true,
+    "decimation_factor_by_signal": {
+      "Va": 2
+    },
+    "run_duration": 18.0,
+    "startup_trim_samples": 70000,
+    "window_duration_ms": 70.0,
+    "hop_ms": 15.0,
+    "timeslices": 32
+  },
+  "transformer_options": {
+        "max_sequence_length": 128,
+        "num_heads": 9,
+        "num_layers": 7,
+        "vocab_sz": 200,
+        "intermediate_dim": 64,
+        "hidden_dim": 64,
+        "dropout": 0.01
+    },
+    "vqvae_options": {
+      "vocabulary_size": 64,
+      "layer_count": 4,
+      "stride": 100,
+      "dropout_rate": 0.01,
+      "tokenizer_batch_size": 32,
+      "tokenizer_learning_rate": 0.0001,
+      "patience": 20,
+      "epochs": 3000,
+      "window_mapper": "mean_std",
+      "mapper_params": {},
+      "hidden_dims": 32,
+      "embedding_dims": 16,
+      "threshold_for_masking_token": 0.035
+
+    }
+}

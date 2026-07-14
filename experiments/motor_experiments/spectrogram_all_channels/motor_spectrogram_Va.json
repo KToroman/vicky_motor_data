@@ -1,0 +1,43 @@
+{
+  "experiment_dir": "data_motor/spectrogram_all_channels",
+  "name": "va_spectrogram",
+  "dataset": {
+    "spec_path": "experiments/matlab_mapping_spec.json",
+    "fault_class": "healthy",
+    "channel": "Va",
+    "load_keys": [],
+    "run_ids": [],
+    "normalize": true,
+    "decimation_factor_by_signal": {
+      "Va": 5
+    },
+    "run_duration": 18.0,
+    "startup_trim_samples": 120000,
+    "window_duration_ms": 60.0,
+    "hop_ms": 20.0,
+    "timeslices": 32,
+    "anomaly_threshold_stddev_multiplier": 4.0
+  },
+  "transformer_options": {
+    "max_sequence_length": 64,
+    "num_heads": 10,
+    "num_layers": 7,
+    "vocab_sz": 128,
+    "intermediate_dim": 64,
+    "hidden_dim": 64,
+    "dropout": 0.01
+  },
+  "vqvae_options": {
+    "vocabulary_size": 128,
+    "layer_count": 4,
+    "stride": 10,
+    "dropout_rate": 0.01,
+    "tokenizer_batch_size": 64,
+    "tokenizer_learning_rate": 0.0001,
+    "epochs": 800,
+    "window_mapper": "spectrogram",
+    "mapper_params": {"normalize": false},
+    "tokenizer": "cnn",
+    "threshold_for_masking_token": 0.005
+  }
+}
